@@ -1,22 +1,14 @@
 import express from "express";
-import products from "./controllers/product.js";
+import routes from "./routes/projects.route.js";
+import morgan from "morgan";
 
 const app = express();
 const port = 3000;
 
-app.get("/health", (req, res) => {
-    res.json({ status: "Ok" });
-});
+app.use(morgan("dev"));
+app.use(express.json());
 
-app.get("/api/products", (req, res) => {
-    res.json(products);
-});
-
-app.get("/api/products/:id", (req, res) => {
-    const productId = parseInt(req.params.id);
-    const product = products.find((p) => p.id === productId);
-    res.json(product || { message: 404 });
-})
+app.use("/api", routes);
 
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
